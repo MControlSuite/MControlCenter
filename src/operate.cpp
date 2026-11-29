@@ -418,7 +418,32 @@ void Operate::setUserMode(user_mode userMode) const {
     }
     
     if (msiEcHelper.hasFanMode()) {
-        msiEcHelper.setFanMode(fanMode);
+        // Do not clobber the advanced fan mode the user asked for. The plain
+        // Operate::setFanMode() guards against this, but the msi-ec path used to
+        // bypass that guard, so every profile click (including the programmatic
+        // one updateUserMode() issues on startup) dropped the machine to auto.
+        // The guard reads the saved preference rather than the current EC value,
+        // so it still holds after the EC has reset itself.
+        Settings s;
+        const bool wantsAdvanced =
+                s.isValueExist(settingsGroup + "fanModeAdvanced") &&
+                s.getValue(settingsGroup + "fanModeAdvanced").toBool();
+
+        if (userMode == user_mode::silent_mode || userMode == user_mode::super_battery_mode) {
+            // The profiles that exist to keep the machine quiet or save power win
+            // while they are selected: letting a custom curve that can ask for
+            // full speed sit on top of them would defeat what they promise. The
+            // preference is left alone, so leaving the profile brings the
+            // advanced mode back.
+            msiEcHelper.setFanMode(fanMode);
+        } else if (wantsAdvanced) {
+            // Writing the advanced value, rather than skipping the write, also
+            // covers coming back from the silent profile: the EC is on silent at
+            // that point, so doing nothing would strand it there.
+            setFanModeAdvanced(true);
+        } else {
+            msiEcHelper.setFanMode(fanMode);
+        }
     }
 
     if (msiEcHelper.hasSuperBattery()) {
