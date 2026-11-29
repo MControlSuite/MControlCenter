@@ -577,6 +577,16 @@ void Operate::loadSettings() const {
 }
 
 void Operate::handleWakeEvent() const {
+    // Read the EC before deciding what needs writing. Helper::putValue() skips a
+    // write when its cached copy already holds the wanted value, and that cache
+    // is only refreshed by the update loop, which closeEvent() stops when the
+    // window goes to the tray. Resuming with the app hidden therefore compared
+    // the restore against a frozen copy taken before the suspend, found it
+    // already correct, and dropped every write while the EC had actually reset
+    // itself. Reproduced by setting the fan mode behind the app's back and
+    // suspending: hidden it stays on auto, visible it comes back as advanced.
+    helper.updateData();
+
     Settings s;
 
     // Resuming from sleep does not only clear the advanced bit of the fan mode
