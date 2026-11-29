@@ -578,6 +578,22 @@ void Operate::loadSettings() const {
 
 void Operate::handleWakeEvent() const {
     Settings s;
+
+    // Resuming from sleep does not only clear the advanced bit of the fan mode
+    // byte: on at least the Delta 15 A5EFK the EC also drops the user's fan
+    // curve back to the factory one. Restoring the mode alone leaves the fan
+    // running the stock advanced curve, which is measurably weaker (4400 rpm
+    // instead of 6000 rpm at 75 degrees on that machine), with the UI happily
+    // reporting "Advanced". Rewrite the curve first, then the mode.
+    if (s.isValueExist(settingsGroup + "fan1SpeedSettings"))
+        setFan1SpeedSettings(s.getValueVector(settingsGroup + "fan1SpeedSettings"));
+    if (s.isValueExist(settingsGroup + "fan2SpeedSettings"))
+        setFan2SpeedSettings(s.getValueVector(settingsGroup + "fan2SpeedSettings"));
+    if (s.isValueExist(settingsGroup + "fan1TempSettings"))
+        setFan1TempSettings(s.getValueVector(settingsGroup + "fan1TempSettings"));
+    if (s.isValueExist(settingsGroup + "fan2TempSettings"))
+        setFan2TempSettings(s.getValueVector(settingsGroup + "fan2TempSettings"));
+
     if (s.isValueExist(settingsGroup + "fanModeAdvanced"))
         setFanModeAdvanced(s.getValue(settingsGroup + "fanModeAdvanced").toBool());
 }
