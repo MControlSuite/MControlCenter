@@ -405,10 +405,12 @@ void MainWindow::updateFan2Speed() {
 }
 
 void MainWindow::updateKeyboardBacklightMode() {
+    const QSignalBlocker blocker(ui->keyboardBacklightModeComboBox);
     ui->keyboardBacklightModeComboBox->setCurrentIndex(operate.getKeyboardBacklightMode());
 }
 
 void MainWindow::updateKeyboardBrightness() const {
+    const QSignalBlocker blocker(ui->keyboardBrightnessSlider);
     ui->keyboardBrightnessSlider->setSliderPosition(operate.getKeyboardBrightness());
 }
 
