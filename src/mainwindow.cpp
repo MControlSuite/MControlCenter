@@ -433,19 +433,19 @@ void MainWindow::updateUserMode() {
     if (operate.updateEcData()) {
         switch (operate.getUserMode()) {
             case user_mode::balanced_mode:
-                ui->balancedModeRadioButton->click();
+                ui->balancedModeRadioButton->setChecked(true);
                 balancedMode->setChecked(true);
                 break;
             case user_mode::performance_mode:
-                ui->highPerformanceModeRadioButton->click();
+                ui->highPerformanceModeRadioButton->setChecked(true);
                 highPerformanceMode->setChecked(true);
                 break;
             case user_mode::silent_mode:
-                ui->silentModeRadioButton->click();
+                ui->silentModeRadioButton->setChecked(true);
                 silentMode->setChecked(true);
                 break;
             case user_mode::super_battery_mode:
-                ui->superBatteryModeRadioButton->click();
+                ui->superBatteryModeRadioButton->setChecked(true);
                 superBatteryMode->setChecked(true);
                 break;
             case user_mode::unknown_mode:
@@ -883,22 +883,22 @@ void MainWindow::on_autoPPDCheckBox_toggled(bool checked) {
     Settings::setValue("Settings/autoPPDstate", checked);
 }
 
-void MainWindow::on_highPerformanceModeRadioButton_toggled(bool checked) {
+void MainWindow::on_highPerformanceModeRadioButton_clicked(bool checked) {
     if (checked)
         setHighPerformanceMode();
 }
 
-void MainWindow::on_balancedModeRadioButton_toggled(bool checked) {
+void MainWindow::on_balancedModeRadioButton_clicked(bool checked) {
     if (checked)
         setBalancedMode();
 }
 
-void MainWindow::on_silentModeRadioButton_toggled(bool checked) {
+void MainWindow::on_silentModeRadioButton_clicked(bool checked) {
     if (checked)
         setSilentMode();
 }
 
-void MainWindow::on_superBatteryModeRadioButton_toggled(bool checked) {
+void MainWindow::on_superBatteryModeRadioButton_clicked(bool checked) {
     if (checked)
         setSuperBatteryMode();
 }

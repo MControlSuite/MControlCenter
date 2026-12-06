@@ -151,9 +151,9 @@ private slots:
     void on_autoPPDCheckBox_toggled(bool checked);
     void on_autoAcDcProfilesGroupBox_toggled(bool active);
 
-    void on_highPerformanceModeRadioButton_toggled(bool checked);
-    void on_balancedModeRadioButton_toggled(bool checked);
-    void on_silentModeRadioButton_toggled(bool checked);
-    void on_superBatteryModeRadioButton_toggled(bool checked);
+    void on_highPerformanceModeRadioButton_clicked(bool checked);
+    void on_balancedModeRadioButton_clicked(bool checked);
+    void on_silentModeRadioButton_clicked(bool checked);
+    void on_superBatteryModeRadioButton_clicked(bool checked);
 };
 #endif // MAINWINDOW_H
