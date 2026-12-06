@@ -319,17 +319,17 @@ void MainWindow::updateBatteryThreshold() {
         switch (batteryThreshold) {
             case 0:
             case 100:
-                ui->bestMobilityRadioButton->click();
+                ui->bestMobilityRadioButton->setChecked(true);
                 batteryThreshold = 100;
                 break;
             case 60:
-                ui->bestBatteryRadioButton->click();
+                ui->bestBatteryRadioButton->setChecked(true);
                 break;
             case 80:
-                ui->balancedBatteryRadioButton->click();
+                ui->balancedBatteryRadioButton->setChecked(true);
                 break;
             default:
-                ui->customBatteryThresholdRadioButton->click();
+                ui->customBatteryThresholdRadioButton->setChecked(true);
                 ui->customBatteryApplyButton->setEnabled(
                         batteryThreshold != ui->customBatteryThresholdSpinBox->value());
                 break;
@@ -746,22 +746,22 @@ void MainWindow::on_PowerProfileChange(const PowerProfile profile) {
     }
 }
 
-void MainWindow::on_bestMobilityRadioButton_toggled(bool checked) {
+void MainWindow::on_bestMobilityRadioButton_clicked(bool checked) {
     if (checked)
         setBestMobility();
 }
 
-void MainWindow::on_balancedBatteryRadioButton_toggled(bool checked) {
+void MainWindow::on_balancedBatteryRadioButton_clicked(bool checked) {
     if (checked)
         setBalancedBattery();
 }
 
-void MainWindow::on_bestBatteryRadioButton_toggled(bool checked) {
+void MainWindow::on_bestBatteryRadioButton_clicked(bool checked) {
     if (checked)
         setBestBattery();
 }
 
-void MainWindow::on_customBatteryThresholdRadioButton_toggled(bool checked) {
+void MainWindow::on_customBatteryThresholdRadioButton_clicked(bool checked) {
     if (checked) {
         ui->customBatteryThresholdSpinBox->setEnabled(true);
     } else {

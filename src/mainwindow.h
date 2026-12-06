@@ -125,10 +125,10 @@ private slots:
     void on_ChargerStateChange(bool isCharging);
     void on_PowerProfileChange(const PowerProfile profile);
 
-    void on_bestMobilityRadioButton_toggled(bool checked);
-    void on_balancedBatteryRadioButton_toggled(bool checked);
-    void on_bestBatteryRadioButton_toggled(bool checked);
-    void on_customBatteryThresholdRadioButton_toggled(bool checked);
+    void on_bestMobilityRadioButton_clicked(bool checked);
+    void on_balancedBatteryRadioButton_clicked(bool checked);
+    void on_bestBatteryRadioButton_clicked(bool checked);
+    void on_customBatteryThresholdRadioButton_clicked(bool checked);
     void on_customBatteryThresholdSpinBox_valueChanged(int arg1);
     void on_customBatteryApplyButton_clicked();
     void on_ReadValueButton_clicked();
