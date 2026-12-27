@@ -125,10 +125,10 @@ private slots:
     void on_ChargerStateChange(bool isCharging);
     void on_PowerProfileChange(const PowerProfile profile);
 
-    void on_bestMobilityRadioButton_toggled(bool checked);
-    void on_balancedBatteryRadioButton_toggled(bool checked);
-    void on_bestBatteryRadioButton_toggled(bool checked);
-    void on_customBatteryThresholdRadioButton_toggled(bool checked);
+    void on_bestMobilityRadioButton_clicked(bool checked);
+    void on_balancedBatteryRadioButton_clicked(bool checked);
+    void on_bestBatteryRadioButton_clicked(bool checked);
+    void on_customBatteryThresholdRadioButton_clicked(bool checked);
     void on_customBatteryThresholdSpinBox_valueChanged(int arg1);
     void on_customBatteryApplyButton_clicked();
     void on_ReadValueButton_clicked();
@@ -151,9 +151,9 @@ private slots:
     void on_autoPPDCheckBox_toggled(bool checked);
     void on_autoAcDcProfilesGroupBox_toggled(bool active);
 
-    void on_highPerformanceModeRadioButton_toggled(bool checked);
-    void on_balancedModeRadioButton_toggled(bool checked);
-    void on_silentModeRadioButton_toggled(bool checked);
-    void on_superBatteryModeRadioButton_toggled(bool checked);
+    void on_highPerformanceModeRadioButton_clicked(bool checked);
+    void on_balancedModeRadioButton_clicked(bool checked);
+    void on_silentModeRadioButton_clicked(bool checked);
+    void on_superBatteryModeRadioButton_clicked(bool checked);
 };
 #endif // MAINWINDOW_H

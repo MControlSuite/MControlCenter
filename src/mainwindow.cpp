@@ -319,17 +319,17 @@ void MainWindow::updateBatteryThreshold() {
         switch (batteryThreshold) {
             case 0:
             case 100:
-                ui->bestMobilityRadioButton->click();
+                ui->bestMobilityRadioButton->setChecked(true);
                 batteryThreshold = 100;
                 break;
             case 60:
-                ui->bestBatteryRadioButton->click();
+                ui->bestBatteryRadioButton->setChecked(true);
                 break;
             case 80:
-                ui->balancedBatteryRadioButton->click();
+                ui->balancedBatteryRadioButton->setChecked(true);
                 break;
             default:
-                ui->customBatteryThresholdRadioButton->click();
+                ui->customBatteryThresholdRadioButton->setChecked(true);
                 ui->customBatteryApplyButton->setEnabled(
                         batteryThreshold != ui->customBatteryThresholdSpinBox->value());
                 break;
@@ -400,14 +400,17 @@ void MainWindow::updateFan2Speed() {
     } else {
         ui->fan2ValueLabel->setVisible(false);
         ui->gpuFanLabel->setVisible(false);
+        ui->fanControlTabWidget->setTabEnabled(1, false);
     }
 }
 
 void MainWindow::updateKeyboardBacklightMode() {
+    const QSignalBlocker blocker(ui->keyboardBacklightModeComboBox);
     ui->keyboardBacklightModeComboBox->setCurrentIndex(operate.getKeyboardBacklightMode());
 }
 
 void MainWindow::updateKeyboardBrightness() const {
+    const QSignalBlocker blocker(ui->keyboardBrightnessSlider);
     ui->keyboardBrightnessSlider->setSliderPosition(operate.getKeyboardBrightness());
 }
 
@@ -432,19 +435,19 @@ void MainWindow::updateUserMode() {
     if (operate.updateEcData()) {
         switch (operate.getUserMode()) {
             case user_mode::balanced_mode:
-                ui->balancedModeRadioButton->click();
+                ui->balancedModeRadioButton->setChecked(true);
                 balancedMode->setChecked(true);
                 break;
             case user_mode::performance_mode:
-                ui->highPerformanceModeRadioButton->click();
+                ui->highPerformanceModeRadioButton->setChecked(true);
                 highPerformanceMode->setChecked(true);
                 break;
             case user_mode::silent_mode:
-                ui->silentModeRadioButton->click();
+                ui->silentModeRadioButton->setChecked(true);
                 silentMode->setChecked(true);
                 break;
             case user_mode::super_battery_mode:
-                ui->superBatteryModeRadioButton->click();
+                ui->superBatteryModeRadioButton->setChecked(true);
                 superBatteryMode->setChecked(true);
                 break;
             case user_mode::unknown_mode:
@@ -745,22 +748,22 @@ void MainWindow::on_PowerProfileChange(const PowerProfile profile) {
     }
 }
 
-void MainWindow::on_bestMobilityRadioButton_toggled(bool checked) {
+void MainWindow::on_bestMobilityRadioButton_clicked(bool checked) {
     if (checked)
         setBestMobility();
 }
 
-void MainWindow::on_balancedBatteryRadioButton_toggled(bool checked) {
+void MainWindow::on_balancedBatteryRadioButton_clicked(bool checked) {
     if (checked)
         setBalancedBattery();
 }
 
-void MainWindow::on_bestBatteryRadioButton_toggled(bool checked) {
+void MainWindow::on_bestBatteryRadioButton_clicked(bool checked) {
     if (checked)
         setBestBattery();
 }
 
-void MainWindow::on_customBatteryThresholdRadioButton_toggled(bool checked) {
+void MainWindow::on_customBatteryThresholdRadioButton_clicked(bool checked) {
     if (checked) {
         ui->customBatteryThresholdSpinBox->setEnabled(true);
     } else {
@@ -882,22 +885,22 @@ void MainWindow::on_autoPPDCheckBox_toggled(bool checked) {
     Settings::setValue("Settings/autoPPDstate", checked);
 }
 
-void MainWindow::on_highPerformanceModeRadioButton_toggled(bool checked) {
+void MainWindow::on_highPerformanceModeRadioButton_clicked(bool checked) {
     if (checked)
         setHighPerformanceMode();
 }
 
-void MainWindow::on_balancedModeRadioButton_toggled(bool checked) {
+void MainWindow::on_balancedModeRadioButton_clicked(bool checked) {
     if (checked)
         setBalancedMode();
 }
 
-void MainWindow::on_silentModeRadioButton_toggled(bool checked) {
+void MainWindow::on_silentModeRadioButton_clicked(bool checked) {
     if (checked)
         setSilentMode();
 }
 
-void MainWindow::on_superBatteryModeRadioButton_toggled(bool checked) {
+void MainWindow::on_superBatteryModeRadioButton_clicked(bool checked) {
     if (checked)
         setSuperBatteryMode();
 }
