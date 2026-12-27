@@ -181,7 +181,7 @@ Assicurarsi che Power Profiles Daemon oppure TuneD sia installato, quindi riavvi
     </message>
     <message>
         <source>Reset</source>
-        <translation>Ripristinare</translation>
+        <translation>Ripristina</translation>
     </message>
     <message>
         <source>Fan control</source>
