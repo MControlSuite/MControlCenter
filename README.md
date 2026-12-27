@@ -146,7 +146,7 @@ After installing the main package (`qt6-base` or `libqt6widgets6`), you'll need 
 For ubuntru/Linux mint:
 `qt6-base-dev` and/or `qt6-tools-dev` also `build-essential`
 
-For Arch `qt6-tools` And for fedora `qt6-qttools`
+For Arch `qt6-tools` And for fedora `qt6-qttools-devel`
 
 After you install the packages:
 

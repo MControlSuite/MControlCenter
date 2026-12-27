@@ -1,5 +1,6 @@
 <RCC>
     <qresource prefix="/images">
-        <file alias="AppIcon">images/mcontrolcenter.png</file>
+        <file alias="AppIcon">../resources/mcontrolcenter.svg</file>
+        <file alias="AppIconSymbolic">../resources/mcontrolcenter-symbolic.svg</file>
     </qresource>
 </RCC>
