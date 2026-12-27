@@ -212,8 +212,16 @@ Assicurarsi che Power Profiles Daemon oppure TuneD sia installato, quindi riavvi
         <translation>Ventola GPU:</translation>
     </message>
     <message>
+        <source>GPU Fan</source>
+        <translation>Ventola GPU</translation>
+    </message>
+    <message>
         <source>CPU Fan:</source>
         <translation>Ventola CPU:</translation>
+    </message>
+    <message>
+        <source>CPU Fan</source>
+        <translation>Ventola CPU</translation>
     </message>
     <message>
         <source>USB Power</source>
