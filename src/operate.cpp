@@ -392,6 +392,11 @@ void Operate::setUserMode(user_mode userMode) const {
     bool superBattery = false;
     QString userModeStr;
 
+    Settings s;
+    if (s.getValue(settingsGroup + "fanModeAdvanced").toBool()) {
+        fanMode = fan_mode::advanced_fan_mode;
+    }
+
     switch (userMode) {
         case user_mode::balanced_mode:
             userModeStr = "balanced_mode";
@@ -533,6 +538,8 @@ void Operate::loadSettings() const {
         else if (value == "super_battery_mode")
             setUserMode(user_mode::super_battery_mode);
     }
+    else if (s.isValueExist(settingsGroup + "fanModeAdvanced"))
+        setFanModeAdvanced(s.getValue(settingsGroup + "fanModeAdvanced").toBool());
 
     if (s.isValueExist(settingsGroup + "FnSuperSwap"))
         setFnSuperSwapState(s.getValue(settingsGroup + "FnSuperSwap").toBool());
@@ -547,8 +554,6 @@ void Operate::loadSettings() const {
         setFan1TempSettings(s.getValueVector(settingsGroup + "fan1TempSettings"));
     if (s.isValueExist(settingsGroup + "fan2TempSettings"))
         setFan2TempSettings(s.getValueVector(settingsGroup + "fan2TempSettings"));
-    if (s.isValueExist(settingsGroup + "fanModeAdvanced"))
-        setFanModeAdvanced(s.getValue(settingsGroup + "fanModeAdvanced").toBool());
 }
 
 void Operate::handleWakeEvent() const {
